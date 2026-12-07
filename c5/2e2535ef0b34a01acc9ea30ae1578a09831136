@@ -1,0 +1,20 @@
+functions-gallery-formatting.php
+  s_5d41988737ca36::t_319e6a43f1f440 356-359,362-366
+  s_5d41988737ca36::t_308073c65d4e3a 214-216,218-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c52e2535ef0b34a01acc9ea30ae1578a09831136",
+  "prompts": {},
+  "sessions": {
+    "s_5d41988737ca36": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c22a396a-8b89-4163-b29c-348295873de7",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Marcus W <marcusw@pageuppeople.com>"
+    }
+  }
+}
