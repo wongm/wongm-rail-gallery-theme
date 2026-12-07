@@ -211,11 +211,15 @@ function drawWongmGridImages($pageType, $numberOfItems)
 <div id="images">
 <?php
 
-    // also enforce limit on items displayed
-    while (next_image() && ($count <= $numberOfItems))
+    // enforce the limit without leaving the loop early, so next_image() runs to
+    // exhaustion and restores the album / image context
+    while (next_image())
     {
-        $count++;
-        drawWongmImageCell($pageType);
+        if ($count <= $numberOfItems)
+        {
+            $count++;
+            drawWongmImageCell($pageType);
+        }
     } ?>
 </div>
 </div>
@@ -349,16 +353,17 @@ function drawIndexAlbums($type=null, $numberOfItems = null)
 	}
 	else
 	{
+		$count = 0;
+
+		// enforce the limit without breaking out of the loop, so next_album() runs to
+		// exhaustion and restores the album context
 		while (next_album())
 		{
-			drawWongmAlbumRow();
-			
-            // enforce limit on items displayed
-    		$count++;
-            if ($numberOfItems!= null && $count >= $numberOfItems)
-            {
-                break;
-            }
+			if ($numberOfItems == null || $count < $numberOfItems)
+			{
+				drawWongmAlbumRow();
+				$count++;
+			}
 		}
 	}
  ?>
