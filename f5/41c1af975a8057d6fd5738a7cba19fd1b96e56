@@ -1,0 +1,19 @@
+image.php
+  s_cad0844c3e3b0d::t_ad9e964851ebe7 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f541c1af975a8057d6fd5738a7cba19fd1b96e56",
+  "prompts": {},
+  "sessions": {
+    "s_cad0844c3e3b0d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "615384c4-17d0-46f6-a8f6-75e678e071a1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Marcus W <marcusw@pageuppeople.com>"
+    }
+  }
+}
