@@ -1,0 +1,26 @@
+functions-gallery-formatting.php
+  s_cad0844c3e3b0d::t_048304a03489a6 603-610
+  s_cad0844c3e3b0d::t_8d4b4d5b0d0944 678
+image.php
+  s_cad0844c3e3b0d::t_aca203965eccd7 28
+  s_cad0844c3e3b0d::t_7b7d1916ab63b7 11-12
+  s_cad0844c3e3b0d::t_45c7eecd18ffd8 58-80
+header.php
+  s_cad0844c3e3b0d::t_4d3d2b39a83afb 64-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e9592819052d129181b2339a958f8e99ea8aaaf7",
+  "prompts": {},
+  "sessions": {
+    "s_cad0844c3e3b0d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "615384c4-17d0-46f6-a8f6-75e678e071a1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Marcus W <marcusw@pageuppeople.com>"
+    }
+  }
+}
