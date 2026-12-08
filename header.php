@@ -50,7 +50,6 @@ $galleryImageAlbumCountMessage = buildGalleryImageAlbumCountMessage();
 <script type="text/javascript" src="<?php echo $_zp_themeroot ?>/js/slimbox2.js"></script>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="Marcus Wong" />
 <meta name="keywords" content="railways train geelong Victoria Australia photos photographs images" />
 <?php
 //special RSS stuff

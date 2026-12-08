@@ -600,6 +600,14 @@ function getFullSearchDate($format='F Y') {
 	return false;
 }
 
+// Absolute base URL (scheme + host) for canonical, Open Graph and structured data URLs.
+// Always https: the site is served over https via Cloudflare, but SERVER_PROTOCOL
+// reports 'http' because PHP sits behind the proxy.
+function getSiteBaseURL()
+{
+	return 'https://' . $_SERVER['HTTP_HOST'];
+}
+
 function printMetadata($pageTitle)
 {
 	$description = "Photographs of trains and railway infrastructure from around Victoria, Australia";
@@ -667,11 +675,7 @@ function printMetadata($pageTitle)
 	
 	if (strlen($title) > 0)
 	{
-		$protocol = SERVER_PROTOCOL;
-		if ($protocol == 'https_admin') {
-			$protocol = 'https';
-		}
-		$imagePath = $protocol . '://' . $_SERVER['HTTP_HOST'] . WEBPATH . $imagePath;
+		$imagePath = getSiteBaseURL() . WEBPATH . $imagePath;
 		
 		echo "<meta property=\"og:image\" content=\"$imagePath\" />\n";
 		echo "<meta property=\"og:title\" content=\"$title\" />\n";	

@@ -53,6 +53,36 @@ include_once('header.php'); ?>
 </div></div>
 <?php } ?>
 <img width="0" height="0" style="display: none" src="<?php echo $_SERVER['REQUEST_URI']; ?>?hitcounter"/>
+<script type="application/ld+json">
+<?php
+// ImageObject structured data: ties the full-size photo to this page for Google Images
+$imageStructuredData = array(
+	'@context' => 'https://schema.org',
+	'@type' => 'ImageObject',
+	'contentUrl' => getSiteBaseURL() . getFullImageURL(),
+	'url' => getSiteBaseURL() . getImageURL(),
+	'name' => strip_tags(getImageTitle()),
+	'width' => getFullWidth(),
+	'height' => getFullHeight(),
+	'thumbnailUrl' => getSiteBaseURL() . getDefaultSizedImage(),
+	'creditText' => getGalleryTitle(),
+);
+// same copyright settings the html_meta_tags plugin uses for the author / copyright meta tags
+$rightsholder = $_zp_current_image->getCopyrightRightsholder();
+if (!empty($rightsholder)) {
+	$imageStructuredData['creator'] = array('@type' => 'Person', 'name' => $rightsholder);
+}
+$copyrightNotice = $_zp_current_image->getCopyrightNotice();
+if (!empty($copyrightNotice)) {
+	$imageStructuredData['copyrightNotice'] = strip_tags($copyrightNotice);
+}
+if (strlen(getImageDesc()) > 0) {
+	$imageStructuredData['caption'] = strip_tags(getImageDesc());
+}
+echo json_encode($imageStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
+?>
+
+</script>
 <?php
 if(function_exists("printImageMarkupFields"))
 {    
