@@ -8,6 +8,8 @@ if (isset($_GET['hitcounter']))
 $pageTitle = ' - '.getImageTitle();
 $rssType = 'Gallery';
 $rssTitle = 'Recent uploads';
+// one canonical URL per photo page, so Google uses this page (not a neighbour, or ?hitcounter) for the image
+$canonicalURL = getSiteBaseURL() . getImageURL();
 include_once('header.php'); ?>
 <div class="headbar">
     <span id="breadcrumb"><a href="<?php echo getGalleryIndexURL(); ?>" title="Gallery Index"><?php echo getGalleryTitle(); ?></a> &raquo; 
@@ -23,7 +25,7 @@ include_once('header.php'); ?>
 </div>
 
 <div id="viewImage">  
-    <img id="mainImage" src="<?php echo getDefaultSizedImage() ?>" alt="<?=getImageTitle();?>" width="<?=getDefaultWidth();?>" height="<?=getDefaultHeight();?>" style="margin-left: -<?=getDefaultWidth() / 2;?>px;" />
+    <a id="mainImageLink" href="<?=getFullImageURL();?>" onclick="$('#showImage').click(); return false;"><img id="mainImage" src="<?php echo getDefaultSizedImage() ?>" alt="<?=getImageTitle();?>" width="<?=getDefaultWidth();?>" height="<?=getDefaultHeight();?>" style="margin-left: -<?=getDefaultWidth() / 2;?>px;" /></a>
     <div id="imageOverlay" style="margin-left: -<?=getDefaultWidth() / 2;?>px; width: <?=getDefaultWidth();?>px; height: <?=getDefaultHeight();?>px;">
     <?php if (hasPrevImage()) { ?>
         <a href="<?=getPrevImageURL();?>" id="lbPrevLink" style="height: <?=getDefaultHeight();?>px;"></a>
@@ -53,6 +55,29 @@ include_once('header.php'); ?>
 </div></div>
 <?php } ?>
 <img width="0" height="0" style="display: none" src="<?php echo $_SERVER['REQUEST_URI']; ?>?hitcounter"/>
+<script type="application/ld+json">
+<?php
+// ImageObject structured data: ties the full-size photo to this page for Google Images
+$imageStructuredData = array(
+	'@context' => 'https://schema.org',
+	'@type' => 'ImageObject',
+	'contentUrl' => getSiteBaseURL() . getFullImageURL(),
+	'url' => $canonicalURL,
+	'name' => strip_tags(getImageTitle()),
+	'width' => getFullWidth(),
+	'height' => getFullHeight(),
+	'thumbnailUrl' => getSiteBaseURL() . getDefaultSizedImage(),
+	'creator' => array('@type' => 'Person', 'name' => 'Marcus Wong'),
+	'creditText' => getGalleryTitle(),
+	'copyrightNotice' => 'Marcus Wong',
+);
+if (strlen(getImageDesc()) > 0) {
+	$imageStructuredData['caption'] = strip_tags(getImageDesc());
+}
+echo json_encode($imageStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
+?>
+
+</script>
 <?php
 if(function_exists("printImageMarkupFields"))
 {    
