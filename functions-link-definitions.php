@@ -34,8 +34,9 @@ DEFINE ('RATINGS_TEXT', 'You can rate photos <a href="' . DO_RATINGS_URL_PATH . 
 
 DEFINE ('EXCLUDED_WAGONS_SQL', "a.folder NOT LIKE 'wagons%'");
 global $_zp_db;
-DEFINE ('BUS_ALBUM_IDs_SQL', "SELECT `objectid` FROM ". $_zp_db->prefix('obj_to_tag') ." ott INNER JOIN ". $_zp_db->prefix('tags') ." t ON ott.`tagid` = t.`id` WHERE ott.`type` = 'albums' AND t.`name` = 'buses'");
-DEFINE ('BUS_AND_INFRA_ALBUM_IDs_SQL', "SELECT `objectid` FROM ". $_zp_db->prefix('obj_to_tag') ." ott INNER JOIN ". $_zp_db->prefix('tags') ." t ON ott.`tagid` = t.`id` WHERE ott.`type` = 'albums' AND ( t.`name` = 'buses' OR  t.`name` = 'infrastructure')");
+DEFINE ('BUS_ALBUM_IDs_SQL', "SELECT 1 FROM ". $_zp_db->prefix('obj_to_tag') ." ott WHERE ott.`objectid` = a.id AND ott.`type` = 'albums' AND ott.`tagid` = 36");
+DEFINE ('TRAM_ALBUM_IDs_SQL', "SELECT 1 FROM ". $_zp_db->prefix('obj_to_tag') ." ott WHERE ott.`objectid` = a.id AND ott.`type` = 'albums' AND ott.`tagid` = 25");
+DEFINE ('BUS_TRAM_INFRA_ALBUM_IDs_SQL', "SELECT 1 FROM ". $_zp_db->prefix('obj_to_tag') ." ott WHERE ott.`objectid` = a.id AND ott.`type` = 'albums' AND ott.`tagid` IN (36,8, 25)"); //name IN ('buses', 'infrastructure', 'trams')
 DEFINE ('UNCAPTIONED_IMAGE_REGEX', "i.title REGEXP '_[0-9]{4}' OR i.title REGEXP 'DSCF[0-9]{4}' OR i.title = '' OR i.title  IS NULL");
 DEFINE ('CAPTIONED_IMAGE_REGEX', "i.title NOT REGEXP '_[0-9]{4}' AND i.title NOT REGEXP 'DSCF[0-9]{4}'");
 DEFINE ('IMAGE_NEEDING_RESIZE_SQL', "((i.height = 1024 AND i.width != 683) OR (i.width = 1024 AND i.height != 683) OR (i.height = 1920 AND i.width != 1280) OR (i.width = 1920 AND i.height != 1280)) AND " . EXCLUDED_WAGONS_SQL);
@@ -113,21 +114,21 @@ $popularImageText['trains']['title'] = 'Recent uploads - Trains';
 $popularImageText['trains']['text'] = 'Recent train uploads';
 $popularImageText['trains']['subtext'] = 'Trains and railway infrastructure';
 $popularImageText['trains']['type'] = 'recent';
-$popularImageText['trains']['where'] = "folder NOT LIKE '%tram%' AND folder NOT LIKE '%light-rail%' AND folder != 'preston-workshops' AND " . EXCLUDED_WAGONS_SQL. " AND a.id NOT IN (" . BUS_AND_INFRA_ALBUM_IDs_SQL . ")";
+$popularImageText['trains']['where'] = "EXISTS (SELECT 1 FROM zen_albums ia WHERE ia.id = a.id AND " . EXCLUDED_WAGONS_SQL. " AND NOT EXISTS (" . BUS_TRAM_INFRA_ALBUM_IDs_SQL . "))";
 
 $popularImageText['trams']['url'] = TRAMS_UPDATES_URL_PATH;
 $popularImageText['trams']['title'] = 'Recent uploads - Trams';
 $popularImageText['trams']['text'] = 'Recent tram uploads';
 $popularImageText['trams']['subtext'] = 'Trams, tram stops and tramway infrastructure';
 $popularImageText['trams']['type'] = 'recent';
-$popularImageText['trams']['where'] = "folder LIKE '%tram%' OR folder LIKE '%light-rail%'";
+$popularImageText['trams']['where'] = "EXISTS (" . TRAM_ALBUM_IDs_SQL . ")";
 
 $popularImageText['buses']['url'] = BUSES_UPDATES_URL_PATH;
 $popularImageText['buses']['title'] = 'Recent uploads - Buses';
 $popularImageText['buses']['text'] = 'Recent bus uploads';
 $popularImageText['buses']['subtext'] = 'Buses, bus stops and bus depots';
 $popularImageText['buses']['type'] = 'recent';
-$popularImageText['buses']['where'] = "a.id IN (" . BUS_ALBUM_IDs_SQL . ")";
+$popularImageText['buses']['where'] = "EXISTS (" . BUS_ALBUM_IDs_SQL . ")";
 
 $popularImageText['nr-class']['url'] = 'every-nr-class';
 $popularImageText['nr-class']['title'] = 'Every single NR class locomotive';
