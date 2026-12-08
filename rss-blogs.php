@@ -7,8 +7,11 @@
  * @package geekylifestyle
  */
 
-$rss = new DOMDocument();
 $feed = array();
+$nodeText = function( $node, $tag, $ns = null ) {
+  $found = $ns ? $node->getElementsByTagNameNS( $ns, $tag ) : $node->getElementsByTagName( $tag );
+  return $found->length ? $found->item( 0 )->nodeValue : '';
+};
 $urlarray = array(
   array( 'name' => 'From my blog',          'url' => 'https://wongm.com/feed/' ),
   array( 'name' => 'Tales from Europe',     'url' => 'https://www.eurogunzel.com/feed/' ),
@@ -16,22 +19,26 @@ $urlarray = array(
 );
 
 foreach ( $urlarray as $url ) {
-  $rss->load( $url['url'] );
+  // fresh document per feed, and skip any feed that failed to load
+  $rss = new DOMDocument();
+  if ( ! $rss->load( $url['url'] ) ) {
+    continue;
+  }
 
   foreach ( $rss->getElementsByTagName( 'item' ) as $node ) {
-	if(is_object($node->getElementsByTagName( 'title' )->item( 0 ))) {
-	  $item = array(
-		'site'  => $url['name'],
-		'title' => $node->getElementsByTagName( 'title' )->item( 0 )->nodeValue,
-		'description'  => $node->getElementsByTagName( 'description' )->item( 0 )->nodeValue,
-		'link'  => $node->getElementsByTagName( 'link' )->item( 0 )->nodeValue,
-		'pubDate'  => $node->getElementsByTagName( 'pubDate' )->item( 0 )->nodeValue,
-		'guid'  => $node->getElementsByTagName( 'guid' )->item( 0 )->nodeValue,
-		'content'  => $node->getElementsByTagNameNs( 'http://purl.org/rss/1.0/modules/content/', 'encoded' )->item( 0 )->nodeValue,
-	  );
+	if ( $node->getElementsByTagName( 'title' )->length == 0 ) {
+	  continue;
 	}
 
-  array_push( $feed, $item );
+	array_push( $feed, array(
+	  'site'  => $url['name'],
+	  'title' => $nodeText( $node, 'title' ),
+	  'description'  => $nodeText( $node, 'description' ),
+	  'link'  => $nodeText( $node, 'link' ),
+	  'pubDate'  => $nodeText( $node, 'pubDate' ),
+	  'guid'  => $nodeText( $node, 'guid' ),
+	  'content'  => $nodeText( $node, 'encoded', 'http://purl.org/rss/1.0/modules/content/' ),
+	) );
   }
 }
 
@@ -64,7 +71,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>';
 <?php
 
 $limit = 30;
-for ( $x = 0; $x < $limit; $x++ ) {
+for ( $x = 0; $x < min( $limit, count( $feed ) ); $x++ ) {
     $site = $feed[ $x ]['site'];
     $title = str_replace( ' & ', ' & ', $feed[ $x ]['title'] );
     $link = $feed[ $x ]['link'];
