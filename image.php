@@ -8,8 +8,6 @@ if (isset($_GET['hitcounter']))
 $pageTitle = ' - '.getImageTitle();
 $rssType = 'Gallery';
 $rssTitle = 'Recent uploads';
-// one canonical URL per photo page, so Google uses this page (not a neighbour, or ?hitcounter) for the image
-$canonicalURL = getSiteBaseURL() . getImageURL();
 include_once('header.php'); ?>
 <div class="headbar">
     <span id="breadcrumb"><a href="<?php echo getGalleryIndexURL(); ?>" title="Gallery Index"><?php echo getGalleryTitle(); ?></a> &raquo; 
@@ -62,7 +60,7 @@ $imageStructuredData = array(
 	'@context' => 'https://schema.org',
 	'@type' => 'ImageObject',
 	'contentUrl' => getSiteBaseURL() . getFullImageURL(),
-	'url' => $canonicalURL,
+	'url' => getSiteBaseURL() . getImageURL(),
 	'name' => strip_tags(getImageTitle()),
 	'width' => getFullWidth(),
 	'height' => getFullHeight(),

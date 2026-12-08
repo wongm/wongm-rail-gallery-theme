@@ -61,11 +61,6 @@ if (isset($rssType) AND isset($rssTitle) AND strlen($rssType) > 0 AND strlen($rs
 if (function_exists('printMetadata')) {
     printMetadata($pageTitle);
 }
-if (!empty($canonicalURL)) {
-?>
-<link rel="canonical" href="<?php echo html_encode($canonicalURL); ?>" />
-<?php
-}
 if (isset($noIndex) && $noIndex) {
 ?>
 <meta name="robots" content="noindex" />
