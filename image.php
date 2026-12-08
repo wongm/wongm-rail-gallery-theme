@@ -65,10 +65,17 @@ $imageStructuredData = array(
 	'width' => getFullWidth(),
 	'height' => getFullHeight(),
 	'thumbnailUrl' => getSiteBaseURL() . getDefaultSizedImage(),
-	'creator' => array('@type' => 'Person', 'name' => 'Marcus Wong'),
 	'creditText' => getGalleryTitle(),
-	'copyrightNotice' => 'Marcus Wong',
 );
+// same copyright settings the html_meta_tags plugin uses for the author / copyright meta tags
+$rightsholder = $_zp_current_image->getCopyrightRightsholder();
+if (!empty($rightsholder)) {
+	$imageStructuredData['creator'] = array('@type' => 'Person', 'name' => $rightsholder);
+}
+$copyrightNotice = $_zp_current_image->getCopyrightNotice();
+if (!empty($copyrightNotice)) {
+	$imageStructuredData['copyrightNotice'] = strip_tags($copyrightNotice);
+}
 if (strlen(getImageDesc()) > 0) {
 	$imageStructuredData['caption'] = strip_tags(getImageDesc());
 }
