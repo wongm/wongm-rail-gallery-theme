@@ -56,7 +56,7 @@ class wongmTheme {
 		$foldersToExcludePartialString = join("%' AND a.folder NOT LIKE '%", $foldersToExclude);
 		$imagesToExclude = explode(',' , getOption('wongm_ratings_image_exclude'));
 		$imagesToExcludePartialString = join("','", $imagesToExclude);
-		$foldersToExcludeString = " a.folder NOT LIKE '%" . $foldersToExcludePartialString . "%' AND filename NOT IN ('" . $imagesToExcludePartialString . "') AND a.id NOT IN (" . BUS_ALBUM_IDs_SQL . ")";
+		$foldersToExcludeString = " a.folder NOT LIKE '%" . $foldersToExcludePartialString . "%' AND filename NOT IN ('" . $imagesToExcludePartialString . "') AND NOT EXISTS (" . BUS_ALBUM_IDs_SQL . ")";
 		return $foldersToExcludeString;
     }
 
