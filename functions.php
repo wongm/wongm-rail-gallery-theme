@@ -9,8 +9,8 @@
 //
 //******************************************************************************
 
-require_once('functions-gallery-formatting.php');
-require_once('functions-link-definitions.php');
+require_once('includes/functions-gallery-formatting.php');
+require_once('includes/functions-link-definitions.php');
 
 zp_register_filter('checkPageValidity', 'wongmTheme::checkLinks');
 zp_register_filter('admin_toolbox_album', 'wongmTheme::addAlbumLink');

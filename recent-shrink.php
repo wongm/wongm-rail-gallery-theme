@@ -3,5 +3,5 @@
 $popularImageText['key'] = 'shrink';
 setCustomPhotostream(IMAGE_NEEDING_SHRINK_SQL);
 
-require_once('uploads-base.php');
+require_once('includes/uploads-base.php');
 ?>

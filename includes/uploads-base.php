@@ -27,7 +27,7 @@ if(isset($popularImageText['key'])) {
 
 $noIndex = true;
 
-include_once('header.php'); 
+include_once(__DIR__ .'/../header.php'); 
 
 $totalImages = getNumPhotostreamImages();
 
@@ -91,7 +91,7 @@ if ($pageClass != 'fleetlist')
 	printPhotostreamPageListWithNav("« ".gettext("Prev"), gettext("Next")." »");
 }
 
-include_once('footer.php'); 
+include_once(__DIR__ .'/../footer.php'); 
 
 function drawInternalLinks()
 {

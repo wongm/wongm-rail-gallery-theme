@@ -3,5 +3,5 @@
 $popularImageText['key'] = 'uncaptioned-albums';
 setCustomPhotostream(UNCAPTIONED_IMAGE_REGEX, "i.albumid");
 
-require_once('uploads-base.php');
+require_once('includes/uploads-base.php');
 ?>

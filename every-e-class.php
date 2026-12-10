@@ -5,5 +5,5 @@ $popularImageText['key'] = $key;
 setOption('photostream_images_per_page', $popularImageText[$key]['maxcount'], false);
 setCustomPhotostream($popularImageText[$key]['where'], "", $popularImageText[$key]['order']);
 
-require_once('uploads-base.php');
+require_once('includes/uploads-base.php');
 ?>
